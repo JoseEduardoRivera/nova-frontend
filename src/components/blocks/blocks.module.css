@@ -1,0 +1,144 @@
+.hero {
+  padding: 6rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, #eef2ff, #fdf2f8);
+}
+
+.hero h1 {
+  max-width: 44rem;
+  margin: 0 auto 1rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.eyebrow {
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.lead {
+  max-width: 36rem;
+  margin: 0 auto 2rem;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.section {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.section h2 {
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 2rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.icon {
+  font-size: 1.75rem;
+}
+
+.highlight {
+  border-color: var(--brand);
+  box-shadow: 0 10px 30px rgb(79 70 229 / 0.15);
+}
+
+.price {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text) !important;
+}
+
+.price span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.list {
+  flex: 1;
+  display: grid;
+  gap: 0.4rem;
+  color: var(--muted);
+}
+
+.list li::before {
+  content: "✓ ";
+  color: var(--brand);
+}
+
+.author {
+  font-weight: 600;
+  color: var(--text) !important;
+}
+
+.author span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.button {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.button:hover {
+  background: var(--brand-dark);
+}
+
+.hero .button,
+.cta .button {
+  align-self: center;
+}
+
+.cta {
+  max-width: none;
+  text-align: center;
+  background: var(--soft);
+}
+
+.cta p {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+.unknown {
+  max-width: 64rem;
+  margin: 1.5rem auto;
+  padding: 1rem 1.5rem;
+  border: 2px dashed #f59e0b;
+  border-radius: var(--radius);
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 0.875rem;
+}

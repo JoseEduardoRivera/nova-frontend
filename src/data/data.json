@@ -1,0 +1,90 @@
+[
+  {
+    "id": "hero-main",
+    "type": "hero",
+    "props": {
+      "eyebrow": "Headless CMS demo",
+      "title": "Build pages from JSON, not from code",
+      "subtitle": "Every section on this page is described by an entry in data.json and rendered by a single PageBuilder.",
+      "ctaLabel": "See pricing",
+      "ctaHref": "/?type=pricing"
+    }
+  },
+  {
+    "id": "features-core",
+    "type": "features",
+    "props": {
+      "title": "Why a block-based renderer?",
+      "items": [
+        { "icon": "🧩", "title": "Composable", "description": "Editors reorder blocks without a deploy." },
+        { "icon": "🛡️", "title": "Fail-safe", "description": "Unknown or broken blocks never take the page down." },
+        { "icon": "⚡", "title": "Fast", "description": "Server Components ship zero JavaScript for static blocks." }
+      ]
+    }
+  },
+  {
+    "id": "slider-home",
+    "type": "slider",
+    "props": {
+      "slides": [
+        { "image": "/slide-1.jpg", "caption": "This block type has no component on purpose" },
+        { "image": "/slide-2.jpg", "caption": "The app must not crash" }
+      ]
+    }
+  },
+  {
+    "id": "pricing-main",
+    "type": "pricing",
+    "props": {
+      "title": "Simple pricing",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$0",
+          "period": "/month",
+          "features": ["1 project", "Community support", "Basic analytics"],
+          "ctaLabel": "Start free",
+          "ctaHref": "#"
+        },
+        {
+          "name": "Pro",
+          "price": "$29",
+          "period": "/month",
+          "highlighted": true,
+          "features": ["Unlimited projects", "Priority support", "Advanced analytics"],
+          "ctaLabel": "Go Pro",
+          "ctaHref": "#"
+        },
+        {
+          "name": "Team",
+          "price": "$99",
+          "period": "/month",
+          "features": ["Everything in Pro", "SSO", "Audit log"],
+          "ctaLabel": "Contact sales",
+          "ctaHref": "mailto:sales@example.com"
+        }
+      ]
+    }
+  },
+  {
+    "id": "testimonials-main",
+    "type": "testimonials",
+    "props": {
+      "title": "Loved by editors",
+      "items": [
+        { "quote": "We ship landing pages in minutes now.", "author": "Ana Torres", "role": "Head of Marketing" },
+        { "quote": "No more developer tickets for copy changes.", "author": "Luis Pérez", "role": "Content Lead" }
+      ]
+    }
+  },
+  {
+    "id": "cta-final",
+    "type": "cta",
+    "props": {
+      "title": "Ready to try it?",
+      "description": "Filter the blocks above with the type chips, or edit data.json and refresh.",
+      "buttonLabel": "Back to top",
+      "href": "/"
+    }
+  }
+]

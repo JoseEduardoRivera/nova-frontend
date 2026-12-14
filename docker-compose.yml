@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    container_name: dynamic-page-renderer
+    ports:
+      # Host port 3001: 3000 is already used by the guardian-gateway container.
+      - "3001:3000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
