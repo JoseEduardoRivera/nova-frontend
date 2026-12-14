@@ -6,6 +6,7 @@
   --soft: #f3f4f6;
   --border: #e5e7eb;
   --radius: 14px;
+  --nav-h: 3.5rem;
 }
 
 * {
@@ -39,4 +40,19 @@ h1,
 h2,
 h3 {
   line-height: 1.2;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 50;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
 }

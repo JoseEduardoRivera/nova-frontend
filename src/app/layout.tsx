@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { getSite } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,9 +10,17 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const site = getSite();
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <Navbar site={site} />
+        {children}
+        <Footer site={site} />
+      </body>
     </html>
   );
 }

@@ -16,9 +16,71 @@
     "props": {
       "title": "Why a block-based renderer?",
       "items": [
-        { "icon": "🧩", "title": "Composable", "description": "Editors reorder blocks without a deploy." },
-        { "icon": "🛡️", "title": "Fail-safe", "description": "Unknown or broken blocks never take the page down." },
-        { "icon": "⚡", "title": "Fast", "description": "Server Components ship zero JavaScript for static blocks." }
+        {
+          "icon": "🧩",
+          "title": "Composable",
+          "description": "Editors reorder blocks without a deploy."
+        },
+        {
+          "icon": "🛡️",
+          "title": "Fail-safe",
+          "description": "Unknown or broken blocks never take the page down."
+        },
+        {
+          "icon": "⚡",
+          "title": "Fast",
+          "description": "Server Components ship zero JavaScript for static blocks."
+        }
+      ]
+    }
+  },
+  {
+    "id": "carousel-main",
+    "type": "carousel",
+    "props": {
+      "title": "Everything is a block",
+      "slides": [
+        {
+          "eyebrow": "Step 1",
+          "title": "Describe the page in JSON",
+          "description": "Each entry has a type and props.",
+          "theme": "indigo"
+        },
+        {
+          "eyebrow": "Step 2",
+          "title": "The registry picks the component",
+          "description": "Unknown types are skipped safely.",
+          "theme": "rose"
+        },
+        {
+          "eyebrow": "Step 3",
+          "title": "Zod validates the props",
+          "description": "Bad data never reaches the component.",
+          "theme": "emerald"
+        }
+      ]
+    }
+  },
+  {
+    "id": "video-main",
+    "type": "video",
+    "props": {
+      "title": "See it in action",
+      "description": "A video block with a validated URL, gradient card and social links. The CMS only sends a link; the app builds the safe embed.",
+      "video": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "socials": [
+        {
+          "platform": "youtube",
+          "href": "https://www.youtube.com/@BlenderOfficial"
+        },
+        {
+          "platform": "instagram",
+          "href": "https://www.instagram.com/blender.official/"
+        },
+        {
+          "platform": "x",
+          "href": "https://x.com/blender"
+        }
       ]
     }
   },
@@ -27,8 +89,14 @@
     "type": "slider",
     "props": {
       "slides": [
-        { "image": "/slide-1.jpg", "caption": "This block type has no component on purpose" },
-        { "image": "/slide-2.jpg", "caption": "The app must not crash" }
+        {
+          "image": "/slide-1.jpg",
+          "caption": "This block type has no component on purpose"
+        },
+        {
+          "image": "/slide-2.jpg",
+          "caption": "The app must not crash"
+        }
       ]
     }
   },
@@ -42,7 +110,11 @@
           "name": "Starter",
           "price": "$0",
           "period": "/month",
-          "features": ["1 project", "Community support", "Basic analytics"],
+          "features": [
+            "1 project",
+            "Community support",
+            "Basic analytics"
+          ],
           "ctaLabel": "Start free",
           "ctaHref": "#"
         },
@@ -51,7 +123,11 @@
           "price": "$29",
           "period": "/month",
           "highlighted": true,
-          "features": ["Unlimited projects", "Priority support", "Advanced analytics"],
+          "features": [
+            "Unlimited projects",
+            "Priority support",
+            "Advanced analytics"
+          ],
           "ctaLabel": "Go Pro",
           "ctaHref": "#"
         },
@@ -59,7 +135,11 @@
           "name": "Team",
           "price": "$99",
           "period": "/month",
-          "features": ["Everything in Pro", "SSO", "Audit log"],
+          "features": [
+            "Everything in Pro",
+            "SSO",
+            "Audit log"
+          ],
           "ctaLabel": "Contact sales",
           "ctaHref": "mailto:sales@example.com"
         }
@@ -72,8 +152,16 @@
     "props": {
       "title": "Loved by editors",
       "items": [
-        { "quote": "We ship landing pages in minutes now.", "author": "Ana Torres", "role": "Head of Marketing" },
-        { "quote": "No more developer tickets for copy changes.", "author": "Luis Pérez", "role": "Content Lead" }
+        {
+          "quote": "We ship landing pages in minutes now.",
+          "author": "Ana Torres",
+          "role": "Head of Marketing"
+        },
+        {
+          "quote": "No more developer tickets for copy changes.",
+          "author": "Luis Pérez",
+          "role": "Content Lead"
+        }
       ]
     }
   },

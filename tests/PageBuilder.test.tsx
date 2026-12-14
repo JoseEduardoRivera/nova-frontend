@@ -1,7 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 import { PageBuilder } from "@/components/PageBuilder";
-import { registry } from "@/components/registry";
+import { defineBlock, registry } from "@/components/registry";
 import data from "@/data/data.json";
 
 const hero = { id: "h", type: "hero", props: { title: "Hello world" } };
@@ -27,7 +28,7 @@ describe("PageBuilder: known blocks", () => {
     const rendered = [...container.querySelectorAll("[data-block]")].map((el) =>
       el.getAttribute("data-block"),
     );
-    expect(rendered).toEqual(["hero", "features", "pricing", "testimonials", "cta"]);
+    expect(rendered).toEqual(["hero", "features", "carousel", "video", "pricing", "testimonials", "cta"]);
   });
 
   it("passes props through to the component", () => {
@@ -80,7 +81,7 @@ describe("PageBuilder: UNKNOWN component type (assignment requirement #3)", () =
     silenceConsole();
     render(
       <PageBuilder
-        blocks={[{ type: "slider" }, hero, { type: "carousel" }, { type: "video-embed" }]}
+        blocks={[{ type: "slider" }, hero, { type: "gallery" }, { type: "video-embed" }]}
       />,
     );
     expect(screen.getAllByTestId("unknown-block")).toHaveLength(3);
@@ -146,23 +147,52 @@ describe("PageBuilder: malformed CMS payloads never crash", () => {
   });
 
   it.each([
-    ["no props", { type: "hero" }],
     ["null props", { type: "features", props: null }],
-    ["array props", { type: "cta", props: [] }],
-    ["wrong field types", { type: "pricing", props: { plans: "nope", title: 5 } }],
+    ["array props", { type: "features", props: [] }],
+    ["list is not an array", { type: "pricing", props: { plans: "nope" } }],
     ["garbage list items", { type: "testimonials", props: { items: [null, 3, "x", {}] } }],
-  ])("renders a known type with bad props without crashing: %s", (_label, block) => {
+  ])("renders a known type whose lists are bad, without crashing: %s", (_label, block) => {
     silenceConsole();
     expect(() => render(<PageBuilder blocks={[block]} />)).not.toThrow();
+    expect(screen.queryByTestId("unknown-block")).not.toBeInTheDocument();
+  });
+});
+
+describe("PageBuilder: invalid props (Zod)", () => {
+  it.each([
+    ["required field missing (hero without title)", { type: "hero" }],
+    ["required field missing (cta, array props)", { type: "cta", props: [] }],
+    ["wrong scalar type (title is a number)", { type: "pricing", props: { title: 5 } }],
+    ["title too long", { type: "hero", props: { title: "x".repeat(500) } }],
+    ["carousel without any valid slide", { type: "carousel", props: { slides: [{}, null] } }],
+  ])("skips the block, keeps the page alive: %s", (_label, block) => {
+    const { warn } = silenceConsole();
+    render(<PageBuilder blocks={[hero, block, pricing]} />);
+    expect(screen.getByTestId("unknown-block")).toHaveTextContent("Invalid props for block");
+    expect(screen.getByRole("heading", { name: "Hello world" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Plans" })).toBeInTheDocument();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("invalid-props"));
+  });
+
+  it("never prints the submitted values in the warning, only field names", () => {
+    const { warn } = silenceConsole();
+    render(<PageBuilder blocks={[{ type: "hero", props: { title: 12345 } }]} />);
+    const logged = warn.mock.calls.map((c) => String(c[0])).join(" ");
+    expect(logged).toContain("title");
+    expect(logged).not.toContain("12345");
   });
 });
 
 describe("PageBuilder: isolation and safety", () => {
   it("a block that throws while rendering does not take down its siblings", () => {
     const { error } = silenceConsole();
-    registry.exploding = () => {
-      throw new Error("kaboom");
-    };
+    registry.exploding = defineBlock(
+      z.object({}),
+      () => {
+        throw new Error("kaboom");
+      },
+      { label: "Exploding", summary: "test only", fields: [], example: {} },
+    );
     try {
       render(<PageBuilder blocks={[hero, { type: "exploding" }, pricing]} />);
       expect(screen.getByRole("heading", { name: "Hello world" })).toBeInTheDocument();

@@ -16,8 +16,8 @@
   text-decoration: underline;
 }
 
-.footer {
-  padding: 2rem 1.5rem 3rem;
+.summary {
+  padding: 1.5rem 1.5rem 0;
   text-align: center;
   font-size: 0.8125rem;
   color: var(--muted);

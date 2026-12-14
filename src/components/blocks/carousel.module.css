@@ -1,0 +1,118 @@
+.section {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.section h2 {
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 2rem;
+}
+
+.viewport {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 16rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #fff;
+}
+
+.slide[hidden] {
+  display: none;
+}
+
+.slide h3 {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.slide p {
+  max-width: 36rem;
+  margin: 0 auto;
+  opacity: 0.92;
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.indigo {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+.rose {
+  background: linear-gradient(135deg, #e11d48, #f97316);
+}
+
+.emerald {
+  background: linear-gradient(135deg, #059669, #0891b2);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.controls > button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.controls > button:hover,
+.dot:hover {
+  background: var(--soft);
+}
+
+.controls button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  padding: 0;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dot[aria-current="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

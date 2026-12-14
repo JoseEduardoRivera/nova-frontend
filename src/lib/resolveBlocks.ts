@@ -1,13 +1,17 @@
 import { isBlockShape, isRecord, type CmsBlock } from "./blocks";
-import { isKnownType } from "@/components/registry";
+import { isKnownType, registry } from "@/components/registry";
+
+export type SkipReason = "unsupported-type" | "invalid-entry" | "invalid-props";
 
 export type ResolvedBlock =
   | { kind: "known"; key: string; type: string; props: Record<string, unknown> }
-  | { kind: "unknown"; key: string; type?: string; reason: "unsupported-type" | "invalid-entry" };
+  | { kind: "unknown"; key: string; type?: string; reason: SkipReason; detail?: string };
 
 /**
  * Pure classification step: turns whatever the CMS sent (`unknown`) into a list the renderer can
  * trust. Nothing here can throw, whatever the input is (null, a string, nested garbage...).
+ *
+ * Known blocks carry the *parsed* props (validated and sanitised by the block's Zod schema).
  */
 export function resolveBlocks(input: unknown): ResolvedBlock[] {
   if (!Array.isArray(input)) return [];
@@ -23,6 +27,20 @@ export function resolveBlocks(input: unknown): ResolvedBlock[] {
     if (!isKnownType(block.type)) {
       return { kind: "unknown", key, type: block.type, reason: "unsupported-type" };
     }
-    return { kind: "known", key, type: block.type, props: isRecord(block.props) ? block.props : {} };
+
+    const parsed = registry[block.type]!.schema.safeParse(isRecord(block.props) ? block.props : {});
+    if (!parsed.success) {
+      // Only field names are reported, never the submitted values.
+      const fields = [...new Set(parsed.error.issues.map((i) => i.path.join(".") || "(props)"))];
+      return { kind: "unknown", key, type: block.type, reason: "invalid-props", detail: fields.join(", ") };
+    }
+    return { kind: "known", key, type: block.type, props: parsed.data as Record<string, unknown> };
   });
+}
+
+export function describeSkip(block: Extract<ResolvedBlock, { kind: "unknown" }>): string {
+  const name = block.type ?? "invalid entry";
+  if (block.reason === "unsupported-type") return `${name} (no component)`;
+  if (block.reason === "invalid-props") return `${name} (invalid props: ${block.detail})`;
+  return name;
 }

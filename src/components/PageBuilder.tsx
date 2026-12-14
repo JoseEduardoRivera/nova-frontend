@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { resolveBlocks } from "@/lib/resolveBlocks";
+import { describeSkip, resolveBlocks, type SkipReason } from "@/lib/resolveBlocks";
 import { BlockBoundary } from "./BlockBoundary";
 import { UnknownBlock } from "./blocks/UnknownBlock";
 import { registry } from "./registry";
@@ -7,25 +7,28 @@ import { registry } from "./registry";
 interface PageBuilderProps {
   /** Raw CMS payload. Typed `unknown` on purpose: it is validated here, not trusted. */
   blocks: unknown;
-  /** Rendered for unsupported types / malformed entries. */
-  fallback?: ComponentType<{ type?: string }>;
+  /** Rendered for unsupported types, invalid props and malformed entries. */
+  fallback?: ComponentType<{ type?: string; reason?: SkipReason }>;
+  /** Do not log skipped blocks (used by the sandbox, which re-renders on every edit). */
+  silent?: boolean;
 }
 
 /**
  * Renders a CMS block list. Intentionally a *synchronous* component so it can be unit tested;
  * the async work (reading searchParams) lives in the page.
  *
- * Guarantees: never throws for bad input, unknown types, or a block that crashes while rendering.
+ * Guarantees: never throws for bad input, unknown types, invalid props, or a block that
+ * crashes while rendering.
  */
-export function PageBuilder({ blocks, fallback: Fallback = UnknownBlock }: PageBuilderProps) {
+export function PageBuilder({ blocks, fallback: Fallback = UnknownBlock, silent = false }: PageBuilderProps) {
   return (
     <>
       {resolveBlocks(blocks).map((block) => {
         if (block.kind === "unknown") {
-          console.warn(`[PageBuilder] skipped block: ${block.reason} (${block.type ?? "no type"})`);
-          return <Fallback key={block.key} type={block.type} />;
+          if (!silent) console.warn(`[PageBuilder] skipped block: ${block.reason} - ${describeSkip(block)}`);
+          return <Fallback key={block.key} type={block.type} reason={block.reason} />;
         }
-        const Block = registry[block.type];
+        const Block = registry[block.type]!.component;
         return (
           <BlockBoundary key={block.key} type={block.type}>
             <Block {...block.props} />

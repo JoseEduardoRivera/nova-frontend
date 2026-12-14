@@ -1,0 +1,29 @@
+.header {
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 1.25rem;
+}
+
+.header h1 {
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+}
+
+.header p {
+  max-width: 48rem;
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.header a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.header code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--soft);
+  font-size: 0.875em;
+}

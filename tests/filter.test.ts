@@ -51,7 +51,7 @@ describe("filterBlocks", () => {
 
 describe("filter helpers", () => {
   it("lists the unique types present in the data", () => {
-    expect(listTypes(data)).toEqual(["hero", "features", "slider", "pricing", "testimonials", "cta"]);
+    expect(listTypes(data)).toEqual(["hero", "features", "carousel", "video", "slider", "pricing", "testimonials", "cta"]);
   });
 
   it("toggles a type in and out of the selection", () => {

@@ -1,0 +1,50 @@
+{
+  "name": "Page Renderer",
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Features",
+      "href": "/?type=features"
+    },
+    {
+      "label": "Pricing",
+      "href": "/?type=pricing"
+    },
+    {
+      "label": "Testimonials",
+      "href": "/?type=testimonials"
+    },
+    {
+      "label": "Docs",
+      "href": "/docs"
+    },
+    {
+      "label": "Sandbox",
+      "href": "/sandbox"
+    }
+  ],
+  "footer": {
+    "text": "Every section is rendered from JSON. Navigation and footer come from site.json.",
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Docs",
+        "href": "/docs"
+      },
+      {
+        "label": "Sandbox",
+        "href": "/sandbox"
+      },
+      {
+        "label": "Next.js docs",
+        "href": "https://nextjs.org/docs"
+      }
+    ]
+  }
+}
